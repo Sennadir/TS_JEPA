@@ -142,6 +142,9 @@ if __name__ == "__main__":
 
     # Training loop
     for epoch in range(config["num_epochs"]):
+        # reset total loss at the beginning of each epoch
+        total_loss = 0.0
+
         scheduler.step()
         m = next(ema_scheduler)
         encoder.train()
@@ -181,7 +184,7 @@ if __name__ == "__main__":
                 ):
                     param_k.data.mul_(m).add_((1.0 - m) * param_q.detach().data)
 
-            total_loss += loss
+            total_loss += loss.item()
 
         total_loss = total_loss / num_batches
 
